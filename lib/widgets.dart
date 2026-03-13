@@ -14,7 +14,7 @@ class GrabSearchBar extends StatelessWidget {
   final VoidCallback? onTap;
   final double borderRadius;
 
-  const GrabSearchBar({super.key, this.onTap, this.borderRadius = 12});
+  const GrabSearchBar({super.key, this.onTap, this.borderRadius = 20});
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +62,7 @@ class StoreHeaderInfo extends StatelessWidget {
           height: 52,
           decoration: BoxDecoration(
             color: const Color(0xFF8B0000),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(20),
           ),
           alignment: Alignment.center,
           child: const Text(
@@ -153,7 +153,7 @@ class StoreHeaderInfo extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
         text,
@@ -176,10 +176,10 @@ class OfferChip extends StatelessWidget {
     return Container(
       width: 130,
       margin: const EdgeInsets.only(right: 8),
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey.shade200),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(20),
         color: Colors.white,
         boxShadow: [
           BoxShadow(
@@ -198,7 +198,7 @@ class OfferChip extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                 decoration: BoxDecoration(
                   color: const Color.fromARGB(255, 78, 217, 106),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   offer.badge,
@@ -219,7 +219,7 @@ class OfferChip extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
           Text(
             offer.minSpend,
             style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
@@ -254,7 +254,7 @@ class CategoryGrid extends StatelessWidget {
         crossAxisCount: crossAxisCount,
         crossAxisSpacing: 8,
         mainAxisSpacing: 8,
-        childAspectRatio: 0.9,
+        childAspectRatio: 1.0,
       ),
       itemCount: categories.length,
       itemBuilder: (_, i) => CategoryTile(category: categories[i]),
@@ -281,23 +281,23 @@ class CategoryTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         onTap: () {},
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(6),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               isSeeAll
                   ? Container(
-                      width: 40,
-                      height: 40,
+                      width: 36,
+                      height: 36,
                       decoration: BoxDecoration(
                         color: Colors.grey.shade300,
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
-                      child: const Icon(Icons.arrow_forward, size: 18),
+                      child: const Icon(Icons.arrow_forward, size: 16),
                     )
-                  : Text(category.emoji, style: const TextStyle(fontSize: 28)),
-              const SizedBox(height: 4),
+                  : Text(category.emoji, style: const TextStyle(fontSize: 26)),
+              const SizedBox(height: 2),
               Text(
                 category.name,
                 textAlign: TextAlign.center,
@@ -330,7 +330,7 @@ class ReviewCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.grey.shade200),
         boxShadow: [
           BoxShadow(
@@ -423,8 +423,8 @@ class GrabBottomNavBar extends StatelessWidget {
       unselectedItemColor: Colors.grey,
       items: const [
         BottomNavigationBarItem(
-          icon: Icon(Icons.storefront_outlined),
-          activeIcon: Icon(Icons.storefront),
+          icon: _MujiLogoSmall(),
+          activeIcon: _MujiLogoSmall(),
           label: 'Shop',
         ),
         BottomNavigationBarItem(
@@ -433,6 +433,32 @@ class GrabBottomNavBar extends StatelessWidget {
           label: 'Categories',
         ),
       ],
+    );
+  }
+}
+
+// ── MUJI Logo for Bottom Navigation ─────────────────────────────────────
+class _MujiLogoSmall extends StatelessWidget {
+  const _MujiLogoSmall();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 24,
+      height: 24,
+      decoration: BoxDecoration(
+        color: const Color(0xFF8B0000),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      alignment: Alignment.center,
+      child: const Text(
+        'MUJI',
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: 7,
+        ),
+      ),
     );
   }
 }

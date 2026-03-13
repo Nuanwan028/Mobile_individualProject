@@ -40,7 +40,6 @@ const List<Category> kCategories = [
   Category(name: 'Health &\nMedicine', emoji: '💊'),
   Category(name: 'Ready-to-\nEat', emoji: '🍱'),
   Category(name: 'Pantry\nSupplies', emoji: '🥫'),
-  Category(name: 'See All', emoji: '→'),
 ];
 
 // Categories shown on the main Home page (first 11 + See All)

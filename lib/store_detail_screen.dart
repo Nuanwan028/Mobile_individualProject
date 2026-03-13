@@ -149,7 +149,23 @@ class _WebLayout extends StatelessWidget {
                 ),
                 ListTile(
                   dense: true,
-                  leading: const Icon(Icons.storefront_outlined, size: 20),
+                  leading: Container(
+                    width: 24,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF8B0000),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    alignment: Alignment.center,
+                    child: const Text(
+                      'MUJI',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 7,
+                      ),
+                    ),
+                  ),
                   title: const Text('Home', style: TextStyle(fontSize: 13)),
                   onTap: () {},
                 ),
@@ -259,7 +275,7 @@ class _OffersRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 72,
+      height: 64,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: kOffers.length,
@@ -273,7 +289,7 @@ class _ReviewsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 110,
+      height: 112,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: kReviews.length,

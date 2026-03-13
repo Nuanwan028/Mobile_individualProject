@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'store_detail_screen.dart';
 
 void main() {
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00B14F)),
-        fontFamily: 'Roboto',
+        fontFamily: GoogleFonts.kanit().fontFamily,
         useMaterial3: true,
       ),
       home: const StoreDetailScreen(),
