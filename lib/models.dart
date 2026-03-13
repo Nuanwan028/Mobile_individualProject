@@ -35,6 +35,27 @@ const List<Category> kCategories = [
   Category(name: 'Personal\nCare', emoji: '🧴'),
   Category(name: 'Skincare', emoji: '🧖'),
   Category(name: 'Bakery\n& Pastry', emoji: '🥐'),
+  Category(name: 'Beverages', emoji: '🥤'),
+  Category(name: 'Instant\nFood', emoji: '🍜'),
+  Category(name: 'Health &\nMedicine', emoji: '💊'),
+  Category(name: 'Ready-to-\nEat', emoji: '🍱'),
+  Category(name: 'Pantry\nSupplies', emoji: '🥫'),
+  Category(name: 'See All', emoji: '→'),
+];
+
+// Categories shown on the main Home page (first 11 + See All)
+const List<Category> kHomeCategories = [
+  Category(name: 'Membership\nCards', emoji: '💳'),
+  Category(name: 'Home &\nLifestyle', emoji: '🪑'),
+  Category(name: 'Office\nSupplies', emoji: '✏️'),
+  Category(name: 'Household\nGoods', emoji: '🧹'),
+  Category(name: 'Fashion', emoji: '👗'),
+  Category(name: 'Electronics', emoji: '🎧'),
+  Category(name: 'Snacks', emoji: '🍟'),
+  Category(name: 'Beauty &\nCosmeti...', emoji: '💄'),
+  Category(name: 'Personal\nCare', emoji: '🧴'),
+  Category(name: 'Skincare', emoji: '🧖'),
+  Category(name: 'Bakery\n& Pastry', emoji: '🥐'),
   Category(name: 'See All', emoji: '→'),
 ];
 
@@ -50,6 +71,7 @@ const List<Review> kReviews = [
     stars: 5,
     author: 'ป๋องแป๋ง',
   ),
+  
 ];
 
 const List<Offer> kOffers = [

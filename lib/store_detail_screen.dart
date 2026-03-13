@@ -135,29 +135,46 @@ class _WebLayout extends StatelessWidget {
         Container(
           width: 220,
           color: Colors.grey.shade50,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.all(20),
-                child: Text(
-                  'Categories',
-                  style: TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-              ),
-              ...kCategories.map(
-                (c) => ListTile(
-                  dense: true,
-                  leading: Text(c.emoji, style: const TextStyle(fontSize: 20)),
-                  title: Text(
-                    c.name.replaceAll('\n', ' '),
-                    style: const TextStyle(fontSize: 13),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ── Shop Section ─────────────────────────────────────────────
+                const Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Text(
+                    'Shop',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
+                ),
+                ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.storefront_outlined, size: 20),
+                  title: const Text('Home', style: TextStyle(fontSize: 13)),
                   onTap: () {},
                 ),
-              ),
-            ],
+                const Divider(height: 1),
+                // ── Categories Section ───────────────────────────────────────
+                const Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Text(
+                    'Categories',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                ...kCategories.map(
+                  (c) => ListTile(
+                    dense: true,
+                    leading: Text(c.emoji, style: const TextStyle(fontSize: 20)),
+                    title: Text(
+                      c.name.replaceAll('\n', ' '),
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                    onTap: () {},
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         const VerticalDivider(width: 1),
@@ -211,9 +228,9 @@ class _StoreBody extends StatelessWidget {
           _OffersRow(),
           const SizedBox(height: 20),
 
-          // 4. Category grid
+          // 4. Category grid (show only home categories)
           CategoryGrid(
-            categories: kCategories,
+            categories: kHomeCategories,
             crossAxisCount: categoryColumns,
           ),
           const SizedBox(height: 24),
