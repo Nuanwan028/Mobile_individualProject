@@ -275,7 +275,7 @@ class CategoryTile extends StatelessWidget {
     final isSeeAll = category.name == 'See All';
 
     return Material(
-      color: const Color.fromARGB(255, 225, 232, 238),
+      color: const Color.fromARGB(255, 228, 236, 242),
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -325,6 +325,7 @@ class ReviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 260,
+      height: 110,
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -341,14 +342,16 @@ class ReviewCard extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            review.text,
-            style: const TextStyle(fontSize: 13),
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
+          Expanded(
+            child: Text(
+              review.text,
+              style: const TextStyle(fontSize: 13),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-          const SizedBox(height: 8),
           Row(
             children: [
               ...List.generate(

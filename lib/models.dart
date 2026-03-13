@@ -71,7 +71,11 @@ const List<Review> kReviews = [
     stars: 5,
     author: 'ป๋องแป๋ง',
   ),
-  
+  Review(
+    text: 'ของดีมีคุณภาพ ราคาเหมาะสม ส่งไวมากค่ะ จะสั่งซื้ออีกแน่นอน',
+    stars: 5,
+    author: 'แมวเหมียว',
+  ),
 ];
 
 const List<Offer> kOffers = [
