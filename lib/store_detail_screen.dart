@@ -261,6 +261,13 @@ class _StoreBody extends StatelessWidget {
           // 6. Reviews horizontal scroll
           _ReviewsRow(),
           const SizedBox(height: 24),
+
+          // 7. Product grid (items below review)
+          ProductGrid(
+            products: kProducts,
+            crossAxisCount: 2,
+          ),
+          const SizedBox(height: 24),
         ],
       ),
     );

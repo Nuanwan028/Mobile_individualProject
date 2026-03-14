@@ -462,3 +462,153 @@ class _MujiLogoSmall extends StatelessWidget {
     );
   }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 9. ProductCard
+//    Single product card with image, price, name, details and add button.
+// ─────────────────────────────────────────────────────────────────────────────
+class ProductCard extends StatelessWidget {
+  final Product product;
+  const ProductCard({super.key, required this.product});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Product image area with add button overlay
+          Expanded(
+            child: Stack(
+              children: [
+                // Product image (placeholder with emoji)
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade100,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(12),
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      product.imageEmoji,
+                      style: const TextStyle(fontSize: 48),
+                    ),
+                  ),
+                ),
+                // Add to cart button
+                Positioned(
+                  bottom: 8,
+                  right: 8,
+                  child: GestureDetector(
+                    onTap: () {},
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF00B14F),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.add,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Product info
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Price
+                Text(
+                  product.price,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF00B14F),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                // Product name
+                Text(
+                  product.name,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 2),
+                // Details
+                Text(
+                  product.details,
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: Colors.grey.shade600,
+                  ),
+                ),
+                // Low stock indicator (if applicable)
+                if (product.lowStock != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    product.lowStock!,
+                    style: const TextStyle(
+                      fontSize: 9,
+                      color: Colors.red,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 10. ProductGrid
+//    Grid of product cards (2 columns on mobile).
+// ─────────────────────────────────────────────────────────────────────────────
+class ProductGrid extends StatelessWidget {
+  final List<Product> products;
+  final int crossAxisCount;
+
+  const ProductGrid({
+    super.key,
+    required this.products,
+    this.crossAxisCount = 2,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 0.68,
+      ),
+      itemCount: products.length,
+      itemBuilder: (_, i) => ProductCard(product: products[i]),
+    );
+  }
+}

@@ -21,6 +21,22 @@ class Offer {
   const Offer({required this.label, required this.badge, required this.minSpend});
 }
 
+class Product {
+  final String name;
+  final String price;
+  final String details;
+  final String? lowStock;
+  final String imageEmoji;
+
+  const Product({
+    required this.name,
+    required this.price,
+    required this.details,
+    this.lowStock,
+    required this.imageEmoji,
+  });
+}
+
 // ── Static seed data ─────────────────────────────────────────────────────────
 
 const List<Category> kCategories = [
@@ -61,7 +77,7 @@ const List<Category> kHomeCategories = [
 const List<Review> kReviews = [
   Review(
     text:
-        'ชอบที่มีบริการท่องของชวัญมากๆเลย ใส่โจมาก ท่อตาม note และเห่อเรียบหรูสมกับเป็น MUJI มากๆเลย',
+        'ชอบที่มีบริการท่องของขวัญมากๆเลย ใส่โจมาก ท่อตาม note และห่อเรียบหรูสมกับเป็น MUJI มากๆเลย',
     stars: 5,
     author: 'ไข่ต้ม',
   ),
@@ -80,4 +96,45 @@ const List<Review> kReviews = [
 const List<Offer> kOffers = [
   Offer(label: '10% off', badge: 'MEGA', minSpend: 'Min. spend ฿450'),
   Offer(label: '8% off', badge: 'SAVE', minSpend: 'Min. spend ฿250'),
+];
+
+const List<Product> kProducts = [
+  Product(
+    name: 'POLYETHYLENE PETIT TUBE L',
+    price: '49',
+    details: '1 per pack',
+    imageEmoji: '🧴',
+  ),
+  Product(
+    name: 'POLYETHYLENE PETIT BOTTLE 30ML',
+    price: '59',
+    details: '1 per pack',
+    imageEmoji: '🧴',
+  ),
+  Product(
+    name: 'REFILL SMOOTH GEL INK BALLPOINT PEN',
+    price: '25',
+    details: '1 per pack',
+    lowStock: 'Low in stock',
+    imageEmoji: '🖊️',
+  ),
+  Product(
+    name: 'Peanuts Chocolate Muji Brand 219g',
+    price: '139',
+    details: '1 per pack',
+    imageEmoji: '🥜',
+  ),
+  Product(
+    name: 'Aromatic Candle',
+    price: '189',
+    details: '1 per pack',
+    imageEmoji: '🕯️',
+  ),
+  Product(
+    name: 'Cotton Pads',
+    price: '79',
+    details: '1 per pack',
+    lowStock: 'Low in stock',
+    imageEmoji: '🧷',
+  ),
 ];
